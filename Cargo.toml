@@ -51,4 +51,4 @@ url = { version = "2.5.8", features = ["serde"] }
 bytes = { version = "1.12.1", features = ["serde"] }
 dashmap = { version = "6.2.1", features = ["serde"] }
 indexmap = { version = "2.14.2", features = ["serde"] }
-smallvec = { version = "1.16.1", features = ["serde"] }
+smallvec = { version = "2.0.0", features = ["serde"] }
