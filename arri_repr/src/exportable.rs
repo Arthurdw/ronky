@@ -379,9 +379,13 @@ exportable! {
         "smallvec" => {
             use smallvec::SmallVec;
 
-            exportable! {
-                generic: {
-                    SmallVec<T: smallvec::Array> => ElementsSchema::new(Box::new(T::export())),
+            // Implemented by hand as the macro doesn't support const generics
+            impl<T: 'static + Exportable, const N: usize> Exportable for SmallVec<T, N> {
+                fn export_internal() -> impl Serializable {
+                    ElementsSchema::new(Box::new(T::export()))
+                }
+                fn get_type_name() -> String {
+                    format!("::ronky::--virtual--::generic::{}", T::get_type_name())
                 }
             }
         }
