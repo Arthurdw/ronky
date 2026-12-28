@@ -346,22 +346,35 @@ fn test_indexmap_serialization() {
 
 #[test]
 fn test_smallvec_serialization() {
-    use smallvec::{SmallVec, smallvec};
+    use smallvec::SmallVec;
 
-    // Note: Unlike other types tested in this file, SmallVec does not implement the `Exported` trait,
-    // so we cannot use the `to_json`/`from_json` helpers here. Instead, we verify that SmallVec
-    // supports serialization and deserialization by testing its compatibility with serde directly.
-    // This ensures that SmallVec can be serialized and deserialized, even though it cannot be used
-    // with the `Exported` trait due to trait bounds or orphan rules.
-    let small_numbers: SmallVec<[i32; 4]> = smallvec![1, 2, 3, 4, 5];
-    let json = serde_json::to_string(&small_numbers).unwrap();
-    let deserialized: SmallVec<[i32; 4]> = serde_json::from_str(&json).unwrap();
-    assert_eq!(deserialized, small_numbers);
+    #[derive(Exported, Serialize, Deserialize, Debug, PartialEq)]
+    struct SmallVecStruct {
+        numbers: SmallVec<i32, 4>,
+        strings: SmallVec<String, 2>,
+    }
 
-    let small_strings: SmallVec<[String; 2]> = smallvec!["hello".to_string(), "world".to_string()];
-    let json = serde_json::to_string(&small_strings).unwrap();
-    let deserialized: SmallVec<[String; 2]> = serde_json::from_str(&json).unwrap();
-    assert_eq!(deserialized, small_strings);
+    let test_data = SmallVecStruct {
+        // Exceeds the inline capacity, so this also covers the spilled case
+        numbers: SmallVec::from([1, 2, 3, 4, 5]),
+        strings: SmallVec::from(["hello".to_string(), "world".to_string()]),
+    };
+
+    let json = test_data.to_json().unwrap();
+    let deserialized: SmallVecStruct = SmallVecStruct::from_json(&json).unwrap();
+
+    assert_eq!(deserialized, test_data);
+}
+
+#[test]
+fn test_smallvec_schema_matches_vec() {
+    use ronky::Exportable;
+    use smallvec::SmallVec;
+
+    assert_eq!(
+        SmallVec::<i32, 4>::export().serialize(),
+        Vec::<i32>::export().serialize()
+    );
 }
 
 #[test]
