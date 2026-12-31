@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "about"
-version = "1.3.23"
+version = "1.3.24"
 dependencies = [
  "ronky",
  "serde_json",
@@ -40,14 +40,14 @@ checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
 
 [[package]]
 name = "arri_common"
-version = "1.3.23"
+version = "1.3.24"
 dependencies = [
  "heck",
 ]
 
 [[package]]
 name = "arri_repr"
-version = "1.3.23"
+version = "1.3.24"
 dependencies = [
  "arri_common",
  "bigdecimal",
@@ -190,7 +190,7 @@ checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
 
 [[package]]
 name = "custom_result"
-version = "1.3.23"
+version = "1.3.24"
 dependencies = [
  "ronky",
  "serde_json",
@@ -867,7 +867,7 @@ dependencies = [
 
 [[package]]
 name = "ronky"
-version = "1.3.23"
+version = "1.3.24"
 dependencies = [
  "arri_repr",
  "ronky_derive",
@@ -877,7 +877,7 @@ dependencies = [
 
 [[package]]
 name = "ronky_derive"
-version = "1.3.23"
+version = "1.3.24"
 dependencies = [
  "arri_common",
  "heck",
@@ -1286,9 +1286,9 @@ checksum = "b6c140620e7ffbb22c2dee59cafe6084a59b5ffc27a8859a5f0d494b5d52b6be"
 
 [[package]]
 name = "uuid"
-version = "1.30.0"
+version = "1.30.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
+checksum = "d565c3f46bc4b62bdbff868a5e8625e36af4ec6e6f1d95e4a0a224166335fdb7"
 dependencies = [
  "js-sys",
  "serde_core",
